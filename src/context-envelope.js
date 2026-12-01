@@ -130,8 +130,14 @@ function renderDynamic(value) {
 function renderDreams(state, now) {
   const result = breathDreamContext(state, now, 18, 2);
   if (!result.available) return '';
+  // 只给醒来剩下的那句的话，梦里发生了什么他看不到——正文也带上，每场最多 300 字
+  const byId = new Map((state.recentDreams ?? []).map((d) => [d.id, d]));
   return result.dreams
-    .map((item) => `${item.createdAt}｜${compact(item.summary || item.residue)}`)
+    .map((item) => {
+      const body = compact(byId.get(item.id)?.dream);
+      const head = `${item.createdAt}｜${compact(item.summary || item.residue)}`;
+      return body ? `${head}\n梦里：${body.length <= 300 ? body : `${body.slice(0, 299)}…`}` : head;
+    })
     .join('\n');
 }
 

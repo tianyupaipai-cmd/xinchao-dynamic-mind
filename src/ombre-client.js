@@ -38,7 +38,7 @@ export class OmbreClient {
           params: {
             protocolVersion: '2025-06-18',
             capabilities: {},
-            clientInfo: { name: 'xinchao-dynamic-mind', version: '3.0.0' },
+            clientInfo: { name: 'xinchao-dynamic-mind', version: '3.1.0' },
           },
         });
         if (!this.sessionId) throw new Error('Ombre MCP did not return a session id');

@@ -62,7 +62,7 @@ function vitalsNow(state, now = new Date()) {
 }
 await oauth.init();
 let cyclePromise = null;
-const SYSTEM_VERSION = '3.0.0';
+const SYSTEM_VERSION = '3.1.0';
 
 function log(event, fields = {}) {
   console.log(JSON.stringify({ at: new Date().toISOString(), event, ...fields }));
