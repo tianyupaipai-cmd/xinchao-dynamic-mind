@@ -62,7 +62,7 @@ function vitalsNow(state, now = new Date()) {
 }
 await oauth.init();
 let cyclePromise = null;
-const SYSTEM_VERSION = '3.1.0';
+const SYSTEM_VERSION = '3.2.0';
 
 function log(event, fields = {}) {
   console.log(JSON.stringify({ at: new Date().toISOString(), event, ...fields }));
@@ -362,7 +362,7 @@ async function runDrivePrompt(state, now) {
       presentSkipMinutes: b.drivePromptPresentSkipMinutes, call: await callStateStore.read(), busy: '',
       totalMax: b.drivePromptTotalMax, nightStart: b.drivePromptNightStart, nightEnd: b.drivePromptNightEnd,
       nightSkipKinds: b.drivePromptNightSkipKinds, stashKeep: b.drivePromptStashKeep, callHoldAll: b.drivePromptCallHoldAll,
-      slots: b.drivePromptSlots, escalateHours: b.drivePromptEscalateHours,
+      slots: b.drivePromptSlots, escalateHours: b.drivePromptEscalateHours, suggest: b.drivePromptSuggest,
     });
     // 念头罐：没配行动池的股，开头那句从「这股 × 这个时段」那罐里抽（同心情优先），抽不到用话术原句；快见底后台续罐
     if (pick.text && pick.drive && !pick.summary && b.drivePoolEnabled && !prompts.actions?.[pick.drive]) {

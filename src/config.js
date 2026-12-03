@@ -114,6 +114,8 @@ export function loadConfig() {
       // 念头罐（src/drive-pool.js）：提示开头那句从罐里抽、模型后台续罐；DRIVE_POOL=0 关掉，回到话术原句
       drivePoolPath: process.env.DRIVE_POOL_PATH ?? '/app/state/drive-pool-lines.json',
       drivePoolEnabled: bool('DRIVE_POOL', true),
+      // 3.2 驱力提示只给事实和数值，不给「可以……」建议、不替 AI 决定；要回到带建议的样子设 true
+      drivePromptSuggest: bool('DRIVE_PROMPT_SUGGEST', false),
       drivePromptDayMax: number('DRIVE_PROMPT_DAY_MAX', 12, 0, 100),
       drivePromptNightMax: number('DRIVE_PROMPT_NIGHT_MAX', 6, 0, 50),
       drivePromptNightSkipChatMinutes: number('DRIVE_PROMPT_NIGHT_SKIP_CHAT_MINUTES', 0, 0, 240),
