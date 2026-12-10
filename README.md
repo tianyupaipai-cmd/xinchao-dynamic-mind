@@ -168,9 +168,11 @@ Authorization: Bearer <SERVICE_TOKEN>
 
 ```env
 BRIDGE_ENABLED=true
-BRIDGE_MACHINE_TOKEN=独立随机口令（至少32字符）
+BRIDGE_MACHINE_TOKEN=独立随机口令（至少32字符，自己生成：openssl rand -hex 32）
 BRIDGE_STATE_PATH=/app/state/bridge-queue.json
 ```
+
+这把机器 Token 不是平台发的，是自己生成：同一串填进这里，也填进连接桥的 `XINCHAO_BRIDGE_MACHINE_TOKEN`；不能和 `SERVICE_TOKEN`、Dashboard 口令相同。
 
 机器接口均要求 `Authorization: Bearer <BRIDGE_MACHINE_TOKEN>`：
 
