@@ -116,6 +116,8 @@ export function loadConfig() {
       drivePoolEnabled: bool('DRIVE_POOL', true),
       // 3.2 驱力提示只给事实和数值，不给「可以……」建议、不替 AI 决定；要回到带建议的样子设 true
       drivePromptSuggest: bool('DRIVE_PROMPT_SUGGEST', false),
+      drivePromptHerKeys: (process.env.DRIVE_PROMPT_HER_KEYS ?? '').split(',').map((x) => x.trim()).filter(Boolean),   // 3.3：冲着用户的驱力键，空 = 不区分
+      drivePromptHerAwayMinutes: number('DRIVE_PROMPT_HER_AWAY_MINUTES', 40, 0, 720),
       drivePromptDayMax: number('DRIVE_PROMPT_DAY_MAX', 12, 0, 100),
       drivePromptNightMax: number('DRIVE_PROMPT_NIGHT_MAX', 6, 0, 50),
       drivePromptNightSkipChatMinutes: number('DRIVE_PROMPT_NIGHT_SKIP_CHAT_MINUTES', 0, 0, 240),

@@ -363,6 +363,7 @@ async function runDrivePrompt(state, now) {
       totalMax: b.drivePromptTotalMax, nightStart: b.drivePromptNightStart, nightEnd: b.drivePromptNightEnd,
       nightSkipKinds: b.drivePromptNightSkipKinds, stashKeep: b.drivePromptStashKeep, callHoldAll: b.drivePromptCallHoldAll,
       slots: b.drivePromptSlots, escalateHours: b.drivePromptEscalateHours, suggest: b.drivePromptSuggest,
+      herKeys: b.drivePromptHerKeys, herAwayMinutes: b.drivePromptHerAwayMinutes,
     });
     // 念头罐：没配行动池的股，开头那句从「这股 × 这个时段」那罐里抽（同心情优先），抽不到用话术原句；快见底后台续罐
     if (pick.text && pick.drive && !pick.summary && b.drivePoolEnabled && !prompts.actions?.[pick.drive]) {
