@@ -101,6 +101,10 @@ POST /dashboard/api/interactions
 
 服务端内部集成也可携带 `Authorization: Bearer <SERVICE_TOKEN>` 访问等价的 `GET /v1/dashboard/snapshot`。
 
+### `GET /dashboard/api/days`
+
+每日小账，一天一行，从旧到新：`{ timeZone, driveLabels, days: [...], today }`。每行是 `date`、`moods`（最多两种，`word` + `share`）、`valence`、`arousal`、`low`、`high`、`drives`（每股当天最高值）、`fights`、`conflicts`、`makeups`、`security`（没有就是 `null`），半路开始记的那天带 `partial: true`。参数：`since=YYYY-MM-DD`、`limit`（默认 400，最多 4000）。没有这条接口的旧版会返回 404，前端按「还没有这项数据」处理。
+
 ### `GET /dashboard/api/timeline`
 
 返回 Transition Journal 中已经脱敏的结构化变化。支持：

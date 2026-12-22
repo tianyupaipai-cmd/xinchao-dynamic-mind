@@ -33,6 +33,7 @@ export function loadConfig() {
     serviceToken: process.env.SERVICE_TOKEN ?? '',
     statePath: process.env.STATE_PATH ?? '/app/state/state.json',
     journalPath: process.env.TRANSITION_JOURNAL_PATH ?? '/app/state/transitions.jsonl',
+    dayLedgerPath: process.env.DAY_LEDGER_PATH ?? (process.env.STATE_PATH ?? '/app/state/state.json').replace(/[^/\\]*$/, 'day-ledger.jsonl'),
     settleIntervalMinutes: number('SETTLE_INTERVAL_MINUTES', 15, 1, 1440),
     sleepAfterMinutes: number('SLEEP_AFTER_MINUTES', 90, 5, 10080),
     shadowMode: bool('SHADOW_MODE', true),
