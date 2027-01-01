@@ -1,5 +1,7 @@
 # Security Policy
 
+中文的动手步骤：[保护好你们的小屋](docs/1-部署与接入/保护好你们的小屋.md)
+
 ## Supported version
 
 Security fixes target the latest release on the default branch.
